@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login / Register — Porag Apps</title>
+<meta name="description" content="Log in or create a free Porag Apps account.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="logo" href="index.html">
+            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0B7A55"/><path d="M14 34V14h9a7 7 0 0 1 0 14h-5v6h-4zm4-10h5a3 3 0 0 0 0-6h-5v6z" fill="#fff"/><circle cx="34" cy="31" r="4" fill="#7fe3bb"/></svg>
+            PORAG APPS
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <nav class="main-nav">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="apps.html">Apps</a>
+            <a class="nav-link" href="games.html">Games</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+            <div class="nav-user" id="nav-auth"></div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="page-hero">
+        <h1>Welcome</h1>
+        <p>Log in to your Porag Apps account, or create a free one in seconds.</p>
+    </div>
+
+    <section class="block">
+        <div class="container">
+            <div class="form-card">
+                <div class="auth-tabs" role="tablist">
+                    <button type="button" class="auth-tab active" id="tab-login" role="tab">Login</button>
+                    <button type="button" class="auth-tab" id="tab-register" role="tab">Register</button>
+                </div>
+
+                <div class="form-msg" id="auth-msg" role="alert"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" novalidate>
+                    <div class="field">
+                        <label for="l-email">Email</label>
+                        <input type="email" id="l-email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="l-password">Password</label>
+                        <input type="password" id="l-password" placeholder="Your password" autocomplete="current-password">
+                    </div>
+                    <button type="submit" class="btn btn-brand" style="width:100%;">Login</button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" novalidate style="display:none;">
+                    <div class="field">
+                        <label for="r-name">Full name</label>
+                        <input type="text" id="r-name" placeholder="e.g. Fuad Porag" autocomplete="name">
+                    </div>
+                    <div class="field">
+                        <label for="r-email">Email</label>
+                        <input type="email" id="r-email" placeholder="you@example.com" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="r-password">Password</label>
+                        <input type="password" id="r-password" placeholder="At least 6 characters" autocomplete="new-password">
+                        <p class="hint">Use at least 6 characters. Your password is stored only as a secure hash.</p>
+                    </div>
+                    <div class="field">
+                        <label for="r-confirm">Confirm password</label>
+                        <input type="password" id="r-confirm" placeholder="Type the password again" autocomplete="new-password">
+                    </div>
+                    <button type="submit" class="btn btn-brand" style="width:100%;">Create Account</button>
+                </form>
+
+                <p class="auth-note">Demo login — your account is stored only in this browser (localStorage). Nothing is sent to a server.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <h4>Porag Apps</h4>
+            <p class="f-about">Free, offline-first Android apps and games, made in Bangladesh with care.</p>
+        </div>
+        <div>
+            <h4>Pages</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="apps.html">Apps</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Products</h4>
+            <ul>
+                <li><a href="apps.html#porag-ai">Porag AI</a></li>
+                <li><a href="apps.html#porag-codes">Porag Codes</a></li>
+                <li><a href="apps.html#porag-transfer">Porag Transfer</a></li>
+                <li><a href="games.html#pen-fight">Porag Pen Fight</a></li>
+                <li><a href="games.html#village">Porag Village 3D</a></li>
+                <li><a href="games.html#chameleon">Porag Chameleon</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="https://www.youtube.com/@porag_me" target="_blank" rel="noopener">YouTube — @porag_me</a></li>
+                <li><a href="https://github.com/poragme" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://porag.me" target="_blank" rel="noopener">porag.me — Web Agency</a></li>
+                <li><a href="login.html">Login / Register</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Porag Apps. All apps are free. Developed by Porag Apps, Bangladesh.</div>
+</footer>
+
+<script src="auth.js"></script>
+<script src="nav.js"></script>
+<script>
+(function () {
+    // Already logged in? Go straight to the dashboard.
+    if (window.PoragAuth && PoragAuth.currentUser()) {
+        window.location.replace('dashboard.html');
+        return;
+    }
+
+    var tabLogin = document.getElementById('tab-login');
+    var tabRegister = document.getElementById('tab-register');
+    var loginForm = document.getElementById('login-form');
+    var registerForm = document.getElementById('register-form');
+    var msg = document.getElementById('auth-msg');
+
+    function show(type, text) {
+        msg.className = 'form-msg ' + type;
+        msg.textContent = text;
+    }
+    function clearMsg() {
+        msg.className = 'form-msg';
+        msg.textContent = '';
+    }
+    function showTab(which) {
+        clearMsg();
+        if (which === 'login') {
+            tabLogin.classList.add('active');
+            tabRegister.classList.remove('active');
+            loginForm.style.display = '';
+            registerForm.style.display = 'none';
+        } else {
+            tabRegister.classList.add('active');
+            tabLogin.classList.remove('active');
+            registerForm.style.display = '';
+            loginForm.style.display = 'none';
+        }
+    }
+    tabLogin.addEventListener('click', function () { showTab('login'); });
+    tabRegister.addEventListener('click', function () { showTab('register'); });
+
+    loginForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearMsg();
+        var email = document.getElementById('l-email').value;
+        var password = document.getElementById('l-password').value;
+        var res = await PoragAuth.login(email, password);
+        if (!res.ok) {
+            show('error', res.error);
+            return;
+        }
+        show('success', 'Welcome back, ' + res.user.name.split(/\s+/)[0] + '! Taking you to your dashboard...');
+        setTimeout(function () { window.location.href = 'dashboard.html'; }, 600);
+    });
+
+    registerForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearMsg();
+        var name = document.getElementById('r-name').value;
+        var email = document.getElementById('r-email').value;
+        var password = document.getElementById('r-password').value;
+        var confirm = document.getElementById('r-confirm').value;
+        if (password !== confirm) {
+            show('error', 'The two passwords do not match. Please type them again.');
+            return;
+        }
+        var res = await PoragAuth.register(name, email, password);
+        if (!res.ok) {
+            show('error', res.error);
+            return;
+        }
+        // Log the new user in right away.
+        var loginRes = await PoragAuth.login(email, password);
+        if (loginRes.ok) {
+            show('success', 'Account created — welcome, ' + res.user.name.split(/\s+/)[0] + '! Taking you to your dashboard...');
+            setTimeout(function () { window.location.href = 'dashboard.html'; }, 700);
+        } else {
+            show('success', 'Account created! Please log in.');
+            showTab('login');
+        }
+    });
+})();
+</script>
+</body>
+</html>

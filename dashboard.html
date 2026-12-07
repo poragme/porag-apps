@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Porag Apps</title>
+<meta name="description" content="Your Porag Apps account dashboard.">
+<link rel="stylesheet" href="style.css">
+<script src="auth.js"></script>
+<script>
+    // Guard: no session -> back to login, before anything renders.
+    if (!window.PoragAuth || !PoragAuth.currentUser()) {
+        window.location.replace('login.html');
+    }
+</script>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="nav-wrap">
+        <a class="logo" href="index.html">
+            <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="#0B7A55"/><path d="M14 34V14h9a7 7 0 0 1 0 14h-5v6h-4zm4-10h5a3 3 0 0 0 0-6h-5v6z" fill="#fff"/><circle cx="34" cy="31" r="4" fill="#7fe3bb"/></svg>
+            PORAG APPS
+        </a>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <nav class="main-nav">
+            <a class="nav-link" href="index.html">Home</a>
+            <a class="nav-link" href="apps.html">Apps</a>
+            <a class="nav-link" href="games.html">Games</a>
+            <a class="nav-link" href="about.html">About</a>
+            <a class="nav-link" href="contact.html">Contact</a>
+            <div class="nav-user" id="nav-auth"></div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <div class="page-hero">
+        <h1>My Dashboard</h1>
+        <p>Your account, your shortcuts — everything in one place.</p>
+    </div>
+
+    <section class="block">
+        <div class="container">
+            <div class="dash-head">
+                <div class="avatar" id="d-avatar">P</div>
+                <div>
+                    <h2 id="d-greeting">Welcome!</h2>
+                    <p id="d-sub">Signed in to Porag Apps.</p>
+                </div>
+            </div>
+
+            <div class="dash-grid">
+                <div class="dash-card">
+                    <h3>Account details</h3>
+                    <div class="kv"><span>Full name</span><strong id="d-name">—</strong></div>
+                    <div class="kv"><span>Email</span><strong id="d-email">—</strong></div>
+                    <div class="kv"><span>Member since</span><strong id="d-since">—</strong></div>
+                    <div class="kv"><span>Account type</span><strong>Free member</strong></div>
+                    <p style="margin-top:18px;">
+                        <button type="button" class="btn btn-outline btn-sm" id="d-logout">Logout</button>
+                    </p>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Quick links — Apps</h3>
+                    <ul class="quick-links">
+                        <li><a href="apps.html#porag-ai">Porag AI <span>&rarr;</span></a></li>
+                        <li><a href="apps.html#porag-codes">Porag Codes <span>&rarr;</span></a></li>
+                        <li><a href="apps.html#porag-transfer">Porag Transfer <span>&rarr;</span></a></li>
+                        <li><a href="apps.html#porag-call">Porag Call <span>&rarr;</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="dash-card">
+                    <h3>Quick links — Games</h3>
+                    <ul class="quick-links">
+                        <li><a href="games.html#pen-fight">Porag Pen Fight <span>&rarr;</span></a></li>
+                        <li><a href="games.html#village">Porag Village 3D <span>&rarr;</span></a></li>
+                        <li><a href="games.html#chameleon">Porag Chameleon <span>&rarr;</span></a></li>
+                        <li><a href="contact.html">Ask for a download <span>&rarr;</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-grid">
+        <div>
+            <h4>Porag Apps</h4>
+            <p class="f-about">Free, offline-first Android apps and games, made in Bangladesh with care.</p>
+        </div>
+        <div>
+            <h4>Pages</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="apps.html">Apps</a></li>
+                <li><a href="games.html">Games</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Products</h4>
+            <ul>
+                <li><a href="apps.html#porag-ai">Porag AI</a></li>
+                <li><a href="apps.html#porag-codes">Porag Codes</a></li>
+                <li><a href="apps.html#porag-transfer">Porag Transfer</a></li>
+                <li><a href="games.html#pen-fight">Porag Pen Fight</a></li>
+                <li><a href="games.html#village">Porag Village 3D</a></li>
+                <li><a href="games.html#chameleon">Porag Chameleon</a></li>
+            </ul>
+        </div>
+        <div>
+            <h4>Connect</h4>
+            <ul>
+                <li><a href="https://www.youtube.com/@porag_me" target="_blank" rel="noopener">YouTube — @porag_me</a></li>
+                <li><a href="https://github.com/poragme" target="_blank" rel="noopener">GitHub</a></li>
+                <li><a href="https://porag.me" target="_blank" rel="noopener">porag.me — Web Agency</a></li>
+                <li><a href="login.html">Login / Register</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">&copy; <span id="year"></span> Porag Apps. All apps are free. Developed by Porag Apps, Bangladesh.</div>
+</footer>
+
+<script src="nav.js"></script>
+<script>
+(function () {
+    var user = PoragAuth.currentUser();
+    if (!user) return; // guard above already redirected
+
+    var first = (user.name || '').trim().split(/\s+/)[0] || 'Friend';
+    document.getElementById('d-avatar').textContent = first.charAt(0).toUpperCase();
+    document.getElementById('d-greeting').textContent = 'Welcome back, ' + first + '!';
+    document.getElementById('d-sub').textContent = 'Signed in as ' + user.email;
+    document.getElementById('d-name').textContent = user.name;
+    document.getElementById('d-email').textContent = user.email;
+
+    var since = '—';
+    if (user.createdAt) {
+        var d = new Date(user.createdAt);
+        if (!isNaN(d.getTime())) {
+            since = d.toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' });
+        }
+    }
+    document.getElementById('d-since').textContent = since;
+
+    document.getElementById('d-logout').addEventListener('click', function () {
+        PoragAuth.logout();
+        window.location.href = 'index.html';
+    });
+})();
+</script>
+</body>
+</html>
