@@ -475,3 +475,26 @@ section.block { padding: 84px 0; }
     .form-card { padding: 28px 20px; }
     section.block { padding: 56px 0; }
 }
+
+/* ============================================================
+   Animations removed — Fuad's request (2026-12-08).
+   Everything on the site is now perfectly still: no entrance
+   choreography, no scroll reveals, no moving ticker, no
+   hover lifts. Hover states still change colour, instantly.
+   ============================================================ */
+*, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+}
+html { scroll-behavior: auto; }
+.reveal { opacity: 1; transform: none; }
+.btn:hover, .btn:active,
+.card:hover,
+.strip-item:hover,
+.info-card:hover,
+.feature-card:hover .shot img,
+.detail:hover .d-media:has(> img),
+.p-box:hover .p-icon { transform: none; }
+.detail:hover .d-media:has(> img) { box-shadow: none; }
+.to-top { transform: none; }
+.to-top.show { transform: none; }
